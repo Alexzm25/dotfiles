@@ -58,8 +58,15 @@
   users.users.koune_z = {
     isNormalUser = true;
     description = "Alex";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    shell = pkgs.zsh;
   };
+
+  # Zsh como shell de login (la config del usuario vive en home/koune_z.nix)
+  programs.zsh.enable = true;
+
+  # Docker
+  virtualisation.docker.enable = true;
 
   programs.firefox.enable = true;
   services.flatpak.enable = true;

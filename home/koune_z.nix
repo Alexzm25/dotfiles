@@ -7,6 +7,7 @@
   home.packages = with pkgs; [
     chromium
     claude-code
+    btop
   ];
 
   programs.git = {
@@ -24,6 +25,17 @@
   };
 
   programs.bash.enable = true;
+
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+    history = {
+      size = 10000;
+      ignoreDups = true;
+    };
+  };
 
   # Extensiones de GNOME (se instalan y activan solas)
   programs.gnome-shell = {
