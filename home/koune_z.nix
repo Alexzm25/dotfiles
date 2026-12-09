@@ -19,6 +19,24 @@
 
   programs.bash.enable = true;
 
+  # Extensiones de GNOME (se instalan y activan solas)
+  programs.gnome-shell = {
+    enable = true;
+    extensions = [
+      { package = pkgs.gnomeExtensions.dash-to-dock; }
+      { package = pkgs.gnomeExtensions.appindicator; }
+    ];
+  };
+
+  dconf.settings = {
+    "org/gnome/shell/extensions/dash-to-dock" = {
+      dock-position = "BOTTOM";
+      dock-fixed = false;   # no siempre visible
+      autohide = true;      # aparece al pasar el mouse por el borde
+      intellihide = false;  # no depende de las ventanas
+    };
+  };
+
   programs.home-manager.enable = true;
 
   # No cambiar: versión con la que se empezó a usar Home Manager.
