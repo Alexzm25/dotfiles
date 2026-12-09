@@ -17,6 +17,12 @@
     };
   };
 
+  # GitHub CLI: git usa gh para autenticarse (correr `gh auth login` una vez)
+  programs.gh = {
+    enable = true;
+    gitCredentialHelper.enable = true;
+  };
+
   programs.bash.enable = true;
 
   # Extensiones de GNOME (se instalan y activan solas)
