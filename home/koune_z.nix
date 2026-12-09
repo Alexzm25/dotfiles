@@ -47,6 +47,11 @@
   };
 
   dconf.settings = {
+    # Botón de encendido: mostrar el menú de apagado en vez de suspender/bloquear
+    "org/gnome/settings-daemon/plugins/power" = {
+      power-button-action = "interactive";
+    };
+
     "org/gnome/shell/extensions/dash-to-dock" = {
       dock-position = "BOTTOM";
       dock-fixed = false;   # no siempre visible
