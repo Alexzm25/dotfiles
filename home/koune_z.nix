@@ -9,6 +9,8 @@
     claude-code
     btop
     nerd-fonts.jetbrains-mono
+    nixd        # servidor de lenguaje para .nix (lo usa VSCodium)
+    nixfmt      # formateador de .nix
   ];
 
   # Hace visibles para el sistema las fuentes instaladas en home.packages
@@ -26,6 +28,51 @@
   programs.gh = {
     enable = true;
     gitCredentialHelper.enable = true;
+  };
+
+  # VSCodium: extensiones declaradas aquí; las instaladas a mano desde el panel también funcionan
+  programs.vscode = {
+    enable = true;
+    package = pkgs.vscodium;
+    profiles.default = {
+      extensions = with pkgs.vscode-extensions; [
+        # Nix
+        jnoortheen.nix-ide
+
+        # JS/TS: siprocu (Next.js + Express) y sagel-frontend (Vite + React)
+        dbaeumer.vscode-eslint
+        esbenp.prettier-vscode
+        bradlc.vscode-tailwindcss
+        prisma.prisma
+
+        # Python: sagel-backend (FastAPI)
+        ms-python.python
+        detachhead.basedpyright   # reemplazo libre de Pylance
+        charliermarsh.ruff
+
+        # Contenedores, configuración y git
+        docker.docker
+        redhat.vscode-yaml
+        mikestead.dotenv
+        usernamehw.errorlens
+        eamodio.gitlens
+      ];
+      userSettings = {
+        "nix.enableLanguageServer" = true;
+        "nix.serverPath" = "nixd";
+        "editor.formatOnSave" = true;
+        "editor.defaultFormatter" = "esbenp.prettier-vscode";
+        "[python]" = {
+          "editor.defaultFormatter" = "charliermarsh.ruff";
+        };
+        "[nix]" = {
+          "editor.defaultFormatter" = "jnoortheen.nix-ide";
+        };
+        "nix.serverSettings" = {
+          nixd.formatting.command = [ "nixfmt" ];
+        };
+      };
+    };
   };
 
   programs.bash.enable = true;
