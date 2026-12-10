@@ -16,6 +16,11 @@
     unzip
     bat
     eza
+    vim
+    p7zip
+    fd
+    lazygit
+    tree
   ];
 
   # Hace visibles para el sistema las fuentes instaladas en home.packages
@@ -97,6 +102,16 @@
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
+  };
+
+  # fzf con atajos en zsh: Ctrl+R (historial), Ctrl+T (archivos), Alt+C (carpetas)
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+    # Usar fd: respeta .gitignore (oculta node_modules, .git, etc.)
+    defaultCommand = "fd --type f";
+    fileWidgetCommand = "fd --type f";
+    changeDirWidgetCommand = "fd --type d";
   };
 
   # Extensiones de GNOME (se instalan y activan solas)
