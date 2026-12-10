@@ -11,6 +11,11 @@
     nerd-fonts.jetbrains-mono
     nixd        # servidor de lenguaje para .nix (lo usa VSCodium)
     nixfmt      # formateador de .nix
+    wget
+    curl
+    unzip
+    bat
+    eza
   ];
 
   # Hace visibles para el sistema las fuentes instaladas en home.packages
