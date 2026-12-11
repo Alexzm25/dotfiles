@@ -21,6 +21,7 @@
     fd
     lazygit
     tree
+    pciutils    # lspci
   ];
 
   # Hace visibles para el sistema las fuentes instaladas en home.packages

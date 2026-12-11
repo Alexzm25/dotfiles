@@ -71,6 +71,38 @@
   programs.firefox.enable = true;
   services.flatpak.enable = true;
 
+  # NVIDIA (laptop híbrida Intel + GTX 1650 Mobile, PRIME offload)
+  hardware.graphics.enable = true;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia = {
+    modesetting.enable = true;
+    open = true;
+    powerManagement.enable = true;
+    powerManagement.finegrained = true;
+    prime = {
+      offload.enable = true;
+      offload.enableOffloadCmd = true;
+      intelBusId = "PCI:0:2:0";
+      nvidiaBusId = "PCI:2:0:0";
+    };
+  };
+
+  # Steam (siempre en la NVIDIA, los juegos lo heredan)
+  programs.steam = {
+    enable = true;
+    package = pkgs.steam.override {
+      extraEnv = {
+        __NV_PRIME_RENDER_OFFLOAD = "1";
+        __NV_PRIME_RENDER_OFFLOAD_PROVIDER = "NVIDIA-G0";
+        __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+        __VK_LAYER_NV_optimus = "NVIDIA_only";
+      };
+    };
+  };
+
+  # GameMode
+  programs.gamemode.enable = true;
+
   nixpkgs.config.allowUnfree = true;
 
   # No cambiar: versión con la que se instaló el sistema.
