@@ -22,6 +22,8 @@
     lazygit
     tree
     pciutils    # lspci
+    spotify
+    fastfetch
   ];
 
   # Hace visibles para el sistema las fuentes instaladas en home.packages
@@ -121,6 +123,7 @@
     extensions = [
       { package = pkgs.gnomeExtensions.dash-to-dock; }
       { package = pkgs.gnomeExtensions.appindicator; }
+      { package = pkgs.gnomeExtensions.quick-settings-audio-panel; }
     ];
   };
 
