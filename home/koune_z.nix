@@ -124,6 +124,8 @@
       { package = pkgs.gnomeExtensions.dash-to-dock; }
       { package = pkgs.gnomeExtensions.appindicator; }
       { package = pkgs.gnomeExtensions.quick-settings-audio-panel; }
+      { package = pkgs.gnomeExtensions.gtile; }
+      { package = pkgs.gnomeExtensions.clipboard-indicator; }
     ];
   };
 
