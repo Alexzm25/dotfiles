@@ -44,6 +44,9 @@
   # Impresión
   services.printing.enable = true;
 
+  # SSH
+  services.openssh.enable = true;
+
   # Sonido (pipewire)
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;

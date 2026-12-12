@@ -148,6 +148,12 @@
     };
   };
 
+  # Claude Code: reglas globales desde el store (Claude no las modifica)
+  home.file.".claude/CLAUDE.md".source = ../claude/CLAUDE.md;
+  # settings.json enlazado directo al repo: Claude Code escribe en él (/config, permisos)
+  home.file.".claude/settings.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Projects/dotfiles/claude/settings.json";
+
   programs.home-manager.enable = true;
 
   # No cambiar: versión con la que se empezó a usar Home Manager.
